@@ -1,22 +1,25 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import './App.css';
 import Logo from './Logo.js';
 import Title from './Title.js';
 import Inputbox from './Inputbox.js';
 import Outputbox from './Outputbox.js';
 
-function App() {
-  const [sources, setSources] = useState([
-    { id: 1, name: 'Presbo', email: 'presbo@columbia.com' },
-    { id: 2, name: 'John Jay Mouse', email: 'mouse@columbia.com' },
-    { id: 3, name: 'Water Bottle Man', email: 'flipper@columbia.edu' },
-  ]);
+const initialSources = [
+  { id: 1, name: 'Presbo', email: 'presbo@columbia.com' },
+  { id: 2, name: 'John Jay Mouse', email: 'mouse@columbia.com' },
+  { id: 3, name: 'Water Bottle Man', email: 'flipper@columbia.edu' },
+];
 
-  const [nextId, setNextId] = useState(4);
+function App() {
+  const [sources, setSources] = useState([]);
+
+  useEffect(() => {
+    setSources(initialSources);
+  }, []);
 
   function addSource(name, email) {
-    setSources([...sources, { id: nextId, name, email }]);
-    setNextId(nextId + 1);
+    setSources([...sources, { id: Date.now(), name, email }]);
   }
 
   function deleteSource(id) {

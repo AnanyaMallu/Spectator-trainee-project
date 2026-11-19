@@ -1,11 +1,11 @@
-function Outputbox({ index, name, email }) {
+function OutputBox({ index, name, email, onDelete }) {
     return (
         <div className="output-box">
             <p>{index}</p>
             <p>{name}</p>
             <p>{email}</p>
-            <button>DELETE</button>
+            <button onClick={onDelete}>DELETE</button>
         </div>
     )
 }
-export default Outputbox;
+export default OutputBox;
