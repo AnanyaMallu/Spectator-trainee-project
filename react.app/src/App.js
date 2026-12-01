@@ -1,29 +1,35 @@
-import { useState, useEffect } from 'react';
+import React from 'react';
 import './App.css';
 import Logo from './Logo.js';
 import Title from './Title.js';
 import Inputbox from './Inputbox.js';
 import Outputbox from './Outputbox.js';
-
-const initialSources = [
-  { id: 1, name: 'Presbo', email: 'presbo@columbia.com' },
-  { id: 2, name: 'John Jay Mouse', email: 'mouse@columbia.com' },
-  { id: 3, name: 'Water Bottle Man', email: 'flipper@columbia.edu' },
-];
+import axios from 'axios';
 
 function App() {
-  const [sources, setSources] = useState([]);
+  const [sources, setSources] = React.useState([]);
 
-  useEffect(() => {
-    setSources(initialSources);
+  React.useEffect(() => {
+    axios.get('http://localhost:8000/all')
+      .then((response) => setSources(response.data))
+      .catch(err => console.error('Fetch error:', err));
   }, []);
 
   function addSource(name, email) {
-    setSources([...sources, { id: Date.now(), name, email }]);
+    const payload = { name: name, email: email };
+    axios.post('http://localhost:8000/create', payload)
+      .then(({ data }) => {
+        setSources(prev => [...prev, { id: data.id, name: data.name, email: data.email }]);
+      })
+      .catch(err => console.error('Add error:', err));
   }
 
-  function deleteSource(id) {
-    setSources(sources.filter((source) => source.id !== id));
+  function deleteSource(idToDelete) {
+    axios.delete(`http://localhost:8000/delete/${idToDelete}`)
+      .then(() => {
+        setSources(prev => prev.filter((source) => source.id !== idToDelete));
+      })
+      .catch(err => console.error('Delete error:', err));
   }
 
   return (
