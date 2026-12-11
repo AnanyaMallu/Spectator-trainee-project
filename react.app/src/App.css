@@ -146,3 +146,104 @@ body{
     font-weight: 600;
 }
 
+
+/* ===== Paste everything below at the BOTTOM of App.css ===== */
+ 
+/* Fix: long emails were running into the DELETE button */
+.output-box p:nth-of-type(3) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Crown (Spectator logo) and binoculars images next to the leader's name */
+.output-box .badge {
+    height: 32px;
+    width: auto;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+/* The two counters on each row */
+.output-box .counter {
+    width: 140px;
+    text-align: center;
+    white-space: nowrap;
+
+    font-size: 22px;
+    font-weight: 600;
+    color: #36476D;
+}
+
+.output-box .counter:last-of-type {
+    margin-right: 20px;
+}
+
+/* ---------- SpecSpotted bar ---------- */
+.spot-box {
+    width: 1320px;
+    height: 110px;
+
+    background-color: #FFF4C2;
+    border: 1px solid #000000;
+    border-radius: 30px;
+
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 30px;
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 0 40px;
+    box-sizing: border-box;
+
+    font-family: 'Poppins';
+    font-weight: 600;
+    color: #36476D;
+}
+
+.spot-box .spot-word {
+    font-size: 26px;
+}
+
+/* the "!" sits right up against the second dropdown */
+.spot-box .spot-bang {
+    margin-left: -14px;
+}
+
+.spot-box select {
+    width: 300px;
+    height: 50px;
+    padding: 0 10px;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: 'Poppins';
+    font-size: 18px;
+}
+
+.spot-box button {
+    width: 150px;
+    height: 60px;
+    margin-left: auto;
+
+    border: none;
+    border-radius: 20px;
+
+    background-color: #36476D;
+    color: white;
+
+    font-family: 'Poppins';
+    font-size: 30px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Keep the big gap above the first row now that the spot bar sits there */
+.spot-box + .output-box {
+    margin-top: 70px;
+}
