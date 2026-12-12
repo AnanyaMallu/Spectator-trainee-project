@@ -145,11 +145,7 @@ body{
     font-size: 30px;
     font-weight: 600;
 }
-
-
-/* ===== Paste everything below at the BOTTOM of App.css ===== */
  
-/* Fix: long emails were running into the DELETE button */
 .output-box p:nth-of-type(3) {
     min-width: 0;
     overflow: hidden;
@@ -157,7 +153,7 @@ body{
     white-space: nowrap;
 }
 
-/* Crown (Spectator logo) and binoculars images next to the leader's name */
+/* Crown (Spectator logo) and eye images next to the leader's name */
 .output-box .badge {
     height: 32px;
     width: auto;
@@ -185,7 +181,7 @@ body{
     width: 1320px;
     height: 110px;
 
-    background-color: #FFF4C2;
+    background-color: #c7e0e4;
     border: 1px solid #000000;
     border-radius: 30px;
 

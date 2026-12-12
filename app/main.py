@@ -40,6 +40,15 @@ def delete_source(source_id: int, db: Session = Depends(get_db)):
     deleted = crud.delete_source(db, source_id)
     if not deleted:
         raise HTTPException(status_code=404, detail="Source not found")
+    
+@app.post("/spot")
+def log_spot(spot: schemas.SpotCreate, db: Session = Depends(get_db)):
+    if spot.spotter_id == spot.spotted_id:
+        raise HTTPException(status_code=400, detail="You can't spot yourself!")
+    result = crud.log_spot(db, spot.spotter_id, spot.spotted_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Source not found")
+    return result
 
 @app.get("/health/db/users")
 def health_db_users(db: Session = Depends(get_db)):

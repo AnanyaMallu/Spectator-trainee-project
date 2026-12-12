@@ -21,3 +21,15 @@ def delete_source(db: Session, source_id: int):
         db.commit()
         return True
     return False
+
+def log_spot(db: Session, spotter_id: int, spotted_id: int):
+    spotter = get_source_by_id(db, spotter_id)
+    spotted = get_source_by_id(db, spotted_id)
+    if not spotter or not spotted:
+        return None
+    spotter.spots += 1
+    spotted.times_spotted += 1
+    db.commit()
+    db.refresh(spotter)
+    db.refresh(spotted)
+    return {"spotter": spotter, "spotted": spotted}

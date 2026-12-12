@@ -10,3 +10,11 @@ class SpectatorSourceCreate(SpectatorSourceBase):
 class SpectatorSource(SpectatorSourceBase):
     id: int
     model_config = ConfigDict(from_attributes=True)
+
+class SpotCreate(BaseModel):
+    spotter_id: int
+    spotted_id: int
+
+class SpotResult(BaseModel):
+    spotter: SpectatorSource
+    spotted: SpectatorSource

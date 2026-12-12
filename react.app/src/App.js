@@ -34,19 +34,18 @@ function App() {
   }
 
   // ---------- NEW: SpecSpotted ----------
-  // FRONTEND-ONLY for now: this changes the numbers on screen but
-  // doesn't save them. Refreshing the page resets everything.
-  // Once the backend has a /spot endpoint, we'll swap this out.
-  function logSpot(spotterId, spottedId) {
-    setSources(prev => prev.map((source) => {
-      if (source.id === spotterId) {
-        return { ...source, spots: (source.spots ?? 0) + 1 };
-      }
-      if (source.id === spottedId) {
-        return { ...source, times_spotted: (source.times_spotted ?? 0) + 1 };
-      }
-      return source;
-    }));
+
+ function logSpot(spotterId, spottedId) {
+    const payload = { spotter_id: spotterId, spotted_id: spottedId };
+    axios.post('http://localhost:8000/spot', payload)
+      .then(({ data }) => {
+        setSources(prev => prev.map((source) => {
+          if (source.id === data.spotter.id) return data.spotter;
+          if (source.id === data.spotted.id) return data.spotted;
+          return source;
+        }));
+      })
+      .catch(err => console.error('Spot error:', err));
   }
 
   //Find the highest number of spots and times_spotted
